@@ -697,12 +697,8 @@
         "href": "https://github.com/neema66/ClearCall"
       },
       {
-        "label": "Report (PDF)",
-        "href": "ClearCall-Report.pdf"
-      },
-      {
-        "label": "Demo Slides (PDF)",
-        "href": "ClearCall-Demo-Slides.pdf"
+        "label": "Portfolio page (Report and Demo Slides PDFs)",
+        "href": "https://ali-shamsi-dev.netlify.app/#clearcall"
       }
     ]
   },
@@ -796,12 +792,8 @@
         "href": "https://youtu.be/m1siOqd2qdY"
       },
       {
-        "label": "Report (PDF)",
-        "href": "GeometryDash-Report.pdf"
-      },
-      {
-        "label": "Demo Slides (PDF)",
-        "href": "GeometryDash-Demo-Slides.pdf"
+        "label": "Portfolio page (Report and Demo Slides PDFs)",
+        "href": "https://ali-shamsi-dev.netlify.app/#fpga-geometry-dash"
       }
     ]
   },
@@ -948,6 +940,307 @@
       {
         "label": "Demo Video",
         "href": "https://youtu.be/0pK_cgNPLDc"
+      }
+    ]
+  },
+  {
+    "slug": "llm-next-token-visualizer",
+    "title": "LLM Next Token Visualizer",
+    "aliases": [
+      "Next-Token Visualizer",
+      "next token visualizer",
+      "LLM token visualizer",
+      "llm-next-token",
+      "IAT 111 final project"
+    ],
+    "context": "IAT 111 final project, Simon Fraser University",
+    "organization": "Simon Fraser University (SFU)",
+    "timeframe": {
+      "label": "Fall 2026 — proposal approved 18 November 2026, submitted 11 December 2026",
+      "start": "2026-11",
+      "end": "2026-12"
+    },
+    "tags": [
+      "AI/ML",
+      "Web App",
+      "Deployed",
+      "University"
+    ],
+    "tech": [
+      "React + TypeScript",
+      "Vite",
+      "Transformers.js 4.x (@huggingface/transformers)",
+      "GPT-2 (Xenova/gpt2, fp16) in a Web Worker (WASM/WebGPU)",
+      "llama.cpp llama-server (local 4-bit GGUF models: Qwen2.5 3B, Qwen2.5 7B, Gemma 3 4B)",
+      "Python + Hugging Face Transformers / PyTorch (verification)",
+      "Netlify",
+      "Claude Code (AI coding assistant)"
+    ],
+    "domains": [
+      "Large language models",
+      "AI education",
+      "Explainable AI",
+      "In-browser machine learning",
+      "Web development"
+    ],
+    "summary": "A web app that shows, live as you type, how a language model picks its next word: GPT-2 runs in the browser and charts its real top-20 next-token probabilities.",
+    "overview": "The LLM Next Token Visualizer is a hosted web app that makes it visible how a language model chooses its next word, aimed at non-technical people who use ChatGPT every day as a black box. Under the hood a language model predicts one token at a time from a list of probabilities, and this app shows a real model's real numbers. As the user types, GPT-2 — running entirely in the browser — shows its most likely next token as grey ghost text (Tab accepts it) beside a live chart of its top 20 candidates with their probabilities. A temperature slider and a top-p cut-off reshape the bars instantly, a token strip shows how GPT-2 splits the text into tokens, and clicking a bar adds that token. A How It Works tab walks through five small interactive demos on the same live model: tokenization, scoring, finishing a half-typed word, temperature and top-p, and vocabulary sizes. An optional compare mode connects larger open-weight models running locally through llama.cpp, side by side with GPT-2. Ali built it solo as his final project for IAT 111 at Simon Fraser University in Fall 2026, using Claude Code as an AI coding assistant.",
+    "highlights": [
+      "GPT-2 runs fully in the browser through Transformers.js in a Web Worker, with no server and no API key, so the whole app is a static site hosted on Netlify. Every probability comes from one forward pass over the model's raw scores (softmax over the logits), so the numbers cannot be hallucinated.",
+      "Mid-word filtering: the model runs on the text up to the last complete word, then its full probability list over about 50,000 tokens is filtered by whatever has been typed since and rescaled to 100%, so the bars reshuffle with every letter typed.",
+      "Verified against PyTorch: 13 edge-case test prompts were compared with Hugging Face Transformers running GPT-2 in Python. At full precision the top 20 tokens matched exactly, with probabilities within 3.8e-6; the shipped fp16 model picked the same number-one token on all 13 prompts.",
+      "Shipped fp16 weights at twice the download size (about 250 MB, cached after the first load) after verification showed 8-bit quantization changed the top-ranked token on 5 of the 13 prompts.",
+      "Optional compare mode adds local llama.cpp llama-server models (Qwen2.5 3B, Qwen2.5 7B, Gemma 3 4B) as extra columns beside GPT-2, each with its own tokenizer; because local models only report their top tokens, temperature there is estimated, with the measured error stated in the app.",
+      "Handles GPT-2's byte-level tokens honestly: emoji and rare characters that GPT-2 splits into raw bytes are shown as labelled byte chips (for example (F0 9F)) in the token strip and charts instead of garbled text, so users can see that \"unbelievable\" or an emoji is really several tokens."
+    ],
+    "outcomes": [
+      "Deployed live on Netlify, with a demo video under three minutes and a final report submitted for IAT 111 on 11 December 2026.",
+      "Tested and deliberately dropped a stage using a large API model through OpenRouter: it returned no raw next-token probabilities and wrapped prompts in a chat template, so it could not follow live typing.",
+      "Shipped with unit tests, a README covering local-model setup, and a build log documenting the decisions.",
+      "Known limitations stated honestly in the app: GPT-2 is small and old (124 million parameters, from 2019), local models only see their top 100 tokens, and some browsers and the Windows/Linux local-model setup were not yet tested at hand-in.",
+      "Possible follow-up: bringing larger open-weight models into the comparison."
+    ],
+    "keywords": [
+      "next token prediction",
+      "gpt-2",
+      "gpt2",
+      "transformers.js",
+      "huggingface",
+      "llama.cpp",
+      "llama-server",
+      "qwen2.5",
+      "gemma 3",
+      "logits",
+      "softmax",
+      "temperature",
+      "top-p",
+      "nucleus sampling",
+      "tokenization",
+      "tokens",
+      "ghost text",
+      "web worker",
+      "webgpu",
+      "wasm",
+      "fp16",
+      "quantization",
+      "gguf",
+      "netlify",
+      "iat 111",
+      "explainable ai"
+    ],
+    "links": [
+      {
+        "label": "Live Site",
+        "href": "https://llm-token-visualizer.netlify.app/"
+      },
+      {
+        "label": "Code",
+        "href": "https://github.com/Ali-Aryo/llm-next-token"
+      },
+      {
+        "label": "Demo Video",
+        "href": "https://youtu.be/gtwnBZ-Aq0s"
+      },
+      {
+        "label": "Portfolio page (Report PDF)",
+        "href": "https://ali-shamsi-dev.netlify.app/#llm-next-token-visualizer"
+      }
+    ]
+  },
+  {
+    "slug": "lunglens-ai",
+    "title": "LungLens.AI",
+    "aliases": [
+      "LungLens",
+      "LungLens AI",
+      "chest X-ray classifier",
+      "CMPT 310 project",
+      "pneumonia classifier"
+    ],
+    "context": "CMPT 310 — Introduction to Artificial Intelligence, Simon Fraser University",
+    "organization": "Simon Fraser University (SFU)",
+    "timeframe": {
+      "label": "Fall 2026 — proposal 5 October 2026, final submission December 2026",
+      "start": "2026-10",
+      "end": "2026-12"
+    },
+    "tags": [
+      "AI/ML",
+      "Web App",
+      "University"
+    ],
+    "tech": [
+      "Python",
+      "PyTorch (scratch CNN, training loop, BCEWithLogitsLoss / CrossEntropyLoss, AdamW, ReduceLROnPlateau)",
+      "torchvision (ImageNet-pretrained ResNet-18, RandomAffine augmentation)",
+      "scikit-learn (KNN, stratified splits, metrics, confusion matrices, ROC/AUC)",
+      "NumPy / Pandas",
+      "Pillow / OpenCV",
+      "Matplotlib",
+      "kagglehub",
+      "Google Colab (T4 GPU)",
+      "FastAPI + Uvicorn (web app backend)",
+      "HTML/CSS/JavaScript (web app frontend)"
+    ],
+    "domains": [
+      "Machine learning",
+      "Computer vision",
+      "Medical imaging",
+      "Deep learning",
+      "Image classification"
+    ],
+    "summary": "A chest X-ray classifier comparing KNN, a from-scratch CNN, and a fine-tuned ResNet-18 across three stages up to four diagnoses, with a local web app to test them.",
+    "overview": "LungLens.AI is a supervised image-classification project that labels chest X-rays, built by a team of four as the CMPT 310 (Introduction to Artificial Intelligence) group project at Simon Fraser University in Fall 2026. Each stage trains the same three models on the same 128×128 grayscale input, the same split and the same metrics so the comparison is fair: a KNN baseline, a convolutional neural network built from scratch, and an ImageNet-pretrained ResNet-18 fine-tuned on the X-rays. The scope grew in stages: normal vs pneumonia, then normal vs bacterial vs viral pneumonia, then a final four-class model (normal, COVID-19, lung opacity, viral pneumonia) trained on 21,165 images from the COVID-19 Radiography Database. A local FastAPI web app lets a user upload any X-ray and run one model, every model in a stage, or every model from every stage side by side. Ali built the modelling side: the KNN baseline, the ResNet-18 fine-tuning, the scratch CNN, the shared preprocessing, and the training and tuning pipeline reused at every stage. It is a course project, not a medical device or diagnostic tool.",
+    "highlights": [
+      "Final four-class ResNet-18 reached 94.2% test accuracy, 0.948 macro F1 and 0.992 macro AUC on 3,175 held-out X-rays; the pretrained ResNet-18 beat the scratch CNN and KNN at every stage.",
+      "Ali fine-tuned the ImageNet-pretrained ResNet-18 for 2, 3 and 4 classes, fixing its early overfitting with train-only image augmentation (small rotation, shift and zoom, no flips), weight decay and early stopping.",
+      "Ali built the from-scratch CNN (SmallCNN, about 98,000 parameters: four conv blocks, global average pooling, dropout) and the distance-weighted KNN baseline, plus the shared load_image preprocessing, so all three models and the web app see the exact same 128×128 pixels.",
+      "Ali wrote the shared train_model training and tuning pipeline reused at every stage: class-weighted losses to handle the class imbalance, AdamW, early stopping on validation macro F1 and learning-rate scheduling. Tuning was locked on validation before a single test run per stage, and test scores tracked validation for every model.",
+      "Error analysis on the final stage showed most mistakes stay inside one data source: Normal vs Lung Opacity, both mostly adult RSNA images, made up 74% of the ResNet's errors, a more precise limitation than the model simply detecting children's X-rays.",
+      "Leak-free data: in the first two stages all 5,856 X-rays were pooled and re-split 70/15/15 by patient, because 170 patients appeared in both of Kaggle's original train and test folders, so no patient's X-rays land in two splits."
+    ],
+    "outcomes": [
+      "Test results, macro F1 for KNN / scratch CNN / ResNet-18: binary normal vs pneumonia 0.896 / 0.953 / 0.977; three-class normal / bacterial / viral 0.745 / 0.803 / 0.833; final four-class 0.777 / 0.869 / 0.948.",
+      "Delivered as a full course submission: a local web app that runs any model from any stage on an uploaded X-ray, a written report, a step-by-step how-to guide, a digital poster, a video and 28 labelled test X-rays to try.",
+      "Main difficulty found: telling bacterial from viral pneumonia; every model leaned toward bacterial, with viral recall of 0.50–0.68 in the three-class stage.",
+      "Known limitations: the final dataset has no patient IDs, so it was split by image and scores may be optimistic; the scratch CNN is capacity-limited on four classes; and X-rays from other hospitals or the internet give much less reliable results."
+    ],
+    "keywords": [
+      "chest x-ray",
+      "cxr",
+      "pneumonia",
+      "covid-19",
+      "lung opacity",
+      "viral pneumonia",
+      "bacterial pneumonia",
+      "medical imaging",
+      "image classification",
+      "cnn",
+      "convolutional neural network",
+      "resnet-18",
+      "resnet18",
+      "transfer learning",
+      "fine-tuning",
+      "knn",
+      "k-nearest neighbours",
+      "pytorch",
+      "torchvision",
+      "scikit-learn",
+      "class imbalance",
+      "data leakage",
+      "macro f1",
+      "auc",
+      "roc",
+      "confusion matrix",
+      "fastapi",
+      "google colab",
+      "kaggle",
+      "cmpt 310"
+    ],
+    "links": [
+      {
+        "label": "Code",
+        "href": "https://github.com/Ali-Aryo/LungLens.AI"
+      },
+      {
+        "label": "Demo Video",
+        "href": "https://www.youtube.com/watch?v=OdvUs0ywDqM"
+      },
+      {
+        "label": "Portfolio page (Write-Up, How-To Guide and Poster PDFs)",
+        "href": "https://ali-shamsi-dev.netlify.app/#lunglens-ai"
+      }
+    ]
+  },
+  {
+    "slug": "llm-humour-judge",
+    "title": "LLM Humour Judge",
+    "aliases": [
+      "LLM Humor Judge",
+      "llm-Humour-Judge",
+      "Does an AI-Generated Label Change How LLMs Judge Humour?",
+      "AI label bias study",
+      "CMPT 419 project"
+    ],
+    "context": "CMPT 419 — Computational Humour, Simon Fraser University",
+    "organization": "Simon Fraser University (SFU)",
+    "timeframe": {
+      "label": "Fall 2026 — proposal 10 November 2026, final paper December 2026",
+      "start": "2026-11",
+      "end": "2026-12"
+    },
+    "tags": [
+      "AI/ML",
+      "University"
+    ],
+    "tech": [
+      "Python",
+      "Gemini API (Gemini 3.5 Flash-Lite: caption generator and judge)",
+      "OpenRouter (GPT-4.1 nano, Qwen3.8 Flash, DeepSeek V4.1 Flash judges)",
+      "MLX (Qwen2.5-VL 7B running locally on Apple Silicon)",
+      "pandas / NumPy",
+      "Matplotlib",
+      "LaTeX (IEEE conference template)",
+      "New Yorker Caption Contest datasets (Hugging Face)"
+    ],
+    "domains": [
+      "Large language models",
+      "LLM-as-a-judge",
+      "AI bias and evaluation",
+      "Computational humour",
+      "Research"
+    ],
+    "summary": "A research study testing whether an \"AI-generated\" label makes LLM judges rate the same joke as less funny — it does, across all four judges, written up as an IEEE-format paper.",
+    "overview": "LLM Humour Judge is a research project asking: does an AI-generated label change how large language models judge humour? Social media platforms are starting to tag posts as AI-generated, while LLMs are increasingly used as automatic humour judges in research. The project built a benchmark of 708 captions for 25 New Yorker cartoons — 354 crowd-rated human captions and 354 captions from two AI generators, Gemini through its API and Qwen2.5-VL running locally — and had four vision-language judges from four different labs (Gemini, GPT-4.1 nano, Qwen and DeepSeek) rate every caption on a 1–9 scale. Each caption was shown as a social media post with its cartoon under four labels: no label, \"Human-written\", \"AI-assisted\" and \"AI-generated\". Because only the label line changes, any difference in score is caused by the label. A second run added a one-paragraph instruction telling the judges to ignore the label. It was a two-person project for CMPT 419 (Computational Humour) at Simon Fraser University in Fall 2026, written up as an IEEE-format conference paper. Ali designed the label-audit study, built the AI caption generation and LLM judge pipelines, ran all the judging experiments, did the statistical analysis and figures, and wrote the Method, Results and Further Research sections of the paper (about 60% of the work).",
+    "highlights": [
+      "Every judge scored captions lowest under the \"AI-generated\" label: on average 0.40 points below the very same captions labelled \"Human-written\" on a 1–9 scale (all Holm-corrected p < 0.01), with \"AI-assisted\" in between and no label scoring highest.",
+      "The penalty hit human-written and AI-written captions alike, so the judges react to the label rather than the text, yet their explanations mentioned the label only about 0–4% of the time.",
+      "A one-paragraph \"ignore the label\" debias prompt cut the AI-vs-human gap by about 71% without hurting agreement with crowd ratings, though showing any label still lowered scores for three of the four judges.",
+      "Paired, cartoon-level statistics: each label effect compares the same caption under the same judge, with 95% confidence intervals bootstrapped over the 25 cartoons and sign-flip permutation tests with Holm correction.",
+      "Resumable judging pipelines: 2,832 jobs per judge per prompt (every caption × 4 labels) in a fixed seeded order, every reply saved as it arrives and skipped on a re-run, all judges at temperature 0, with reasoning off and the OpenRouter host pinned for the Qwen and DeepSeek judges.",
+      "AI caption generation pipelines with quality gates: non-English text, emoji, markdown, hashtags, refusals, duplicates and copies of human captions are rejected and logged with a reason, then regenerated until each cartoon has its planned number of captions."
+    ],
+    "outcomes": [
+      "Written up as an IEEE-format conference paper, \"Does an AI-Generated Label Change How LLMs Judge Humour?\", with a public code repository containing the benchmark, judge prompts, results and analysis scripts.",
+      "Per-judge AI-generated minus Human-written gap with the original prompt and with the ignore-the-label prompt: Gemini 3.5 Flash-Lite −0.48 → −0.21, GPT-4.1 nano −0.26 → −0.07, Qwen3.8 Flash −0.38 → −0.14, DeepSeek V4.1 Flash −0.46 → −0.04; all judges −0.40 → −0.11.",
+      "Honest limitations: GPT-4.1 nano turned out to be a weak judge with almost no correlation to crowd ratings, so its results are treated as a limitation rather than a finding; a local Qwen2.5-VL judge was dropped because it took about 14 seconds per job.",
+      "Implication: anyone using LLMs to evaluate creative work should hide source labels, since the judges penalise AI labels without saying so."
+    ],
+    "keywords": [
+      "llm-as-a-judge",
+      "llm judge",
+      "label bias",
+      "ai disclosure",
+      "ai-generated label",
+      "computational humour",
+      "humor",
+      "new yorker caption contest",
+      "cartoon captions",
+      "vision-language models",
+      "vlm",
+      "gemini",
+      "gpt-4.1 nano",
+      "qwen",
+      "deepseek",
+      "openrouter",
+      "mlx",
+      "debiasing",
+      "prompt engineering",
+      "bootstrap",
+      "permutation test",
+      "holm correction",
+      "ieee paper",
+      "research paper",
+      "cmpt 419"
+    ],
+    "links": [
+      {
+        "label": "Code",
+        "href": "https://github.com/Ali-Aryo/llm-Humour-Judge"
+      },
+      {
+        "label": "Portfolio page (Paper and Slides PDFs)",
+        "href": "https://ali-shamsi-dev.netlify.app/#llm-humour-judge"
       }
     ]
   }

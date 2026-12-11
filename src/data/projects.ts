@@ -23,6 +23,24 @@ import steadyscriptGallery1Image from '@/assets/steadyscript-gallery-1.png'
 import steadyscriptGallery2Image from '@/assets/steadyscript-gallery-2.jpg'
 import lookerCliCoverImage from '@/assets/looker-cli-cover.jpg'
 import backupPipelineCoverImage from '@/assets/backup-pipeline-cover.jpg'
+import nextTokenCoverImage from '@/assets/next-token-cover.jpg'
+import nextTokenGallery1Image from '@/assets/next-token-gallery-1.jpg'
+import nextTokenGallery2Image from '@/assets/next-token-gallery-2.jpg'
+import nextTokenReportPdf from '@/assets/NextToken-Report.pdf'
+import lunglensCoverImage from '@/assets/lunglens-cover.jpg'
+import lunglensGallery1Image from '@/assets/lunglens-gallery-1.jpg'
+import lunglensGallery2Image from '@/assets/lunglens-gallery-2.jpg'
+import lunglensGallery3Image from '@/assets/lunglens-gallery-3.jpg'
+import lunglensGallery4Image from '@/assets/lunglens-gallery-4.jpg'
+import lunglensWriteUpPdf from '@/assets/LungLens-WriteUp.pdf'
+import lunglensHowToPdf from '@/assets/LungLens-HowTo-Guide.pdf'
+import lunglensPosterPdf from '@/assets/LungLens-Poster.pdf'
+import humourJudgeCoverImage from '@/assets/humour-judge-cover.jpg'
+import humourJudgeGallery1Image from '@/assets/humour-judge-gallery-1.jpg'
+import humourJudgeGallery2Image from '@/assets/humour-judge-gallery-2.jpg'
+import humourJudgeGallery3Image from '@/assets/humour-judge-gallery-3.jpg'
+import humourJudgePaperPdf from '@/assets/HumourJudge-Paper.pdf'
+import humourJudgeSlidesPdf from '@/assets/HumourJudge-Slides.pdf'
 
 /**
  * The filter chips are generated from this list, in this order — see
@@ -93,6 +111,158 @@ export interface Project {
  * until you get to them.
  */
 export const projects: Project[] = [
+    {
+        slug: 'llm-next-token-visualizer',
+        title: 'LLM Next Token Visualizer',
+        context: 'IAT 111, SFU',
+        summary:
+            'A web app that shows, live as you type, how a language model picks its next word: GPT-2 runs in the browser and charts its real top-20 next-token probabilities.',
+        tags: ['AI/ML', 'Web App', 'Deployed', 'University'],
+        cover: nextTokenCoverImage,
+        coverAlt:
+            'The Next-Token Visualizer playground: "She wanted to play with her m" typed in the editor, with GPT-2’s top 20 ways to finish the word charted beside it',
+        overview:
+            'People use ChatGPT every day as a black box, but under the hood it predicts one token at a time from a list of probabilities. The Next-Token Visualizer makes that visible to non-technical people using a real model’s real numbers. As you type, GPT-2 — running entirely in the browser — shows its most likely next token as grey ghost text (Tab accepts it) beside a live chart of its top 20 candidates, with temperature and top-p dials that reshape the bars instantly and a token strip that shows how GPT-2 splits your text. A How It Works tab walks through five small interactive demos on the same live model, and an optional compare mode connects larger open-weight models running locally through llama.cpp, side by side with GPT-2. Built solo as the IAT 111 final project at SFU.',
+        highlights: [
+            'GPT-2 runs fully in the browser via Transformers.js in a Web Worker — no server and no API key — so the whole app is a static site on Netlify. Every probability comes from one forward pass over the model’s raw scores, so the numbers can’t be hallucinated.',
+            'Mid-word filtering: the model runs on the text up to the last complete word, then its full ~50k-token probability list is filtered by whatever has been typed since and rescaled to 100%, so the bars reshuffle with every letter.',
+            'Verified against PyTorch: 13 edge-case prompts were compared with Hugging Face Transformers in Python. At full precision the top 20 tokens matched exactly (within 3.8e-6); the shipped fp16 model picked the same #1 token on all 13.',
+            'Shipped fp16 weights at twice the download size after verification showed 8-bit quantization changed the top-ranked token on 5 of the 13 prompts.',
+            'Optional compare mode runs local llama.cpp `llama-server` models (Qwen2.5 3B and 7B, Gemma 3 4B) as extra columns beside GPT-2, with each model’s own tokenizer and a measured, stated error for their estimated temperature.',
+            'Tested and deliberately dropped a big-API-model stage: OpenRouter returned no raw next-token logprobs and wrapped prompts in a chat template, so it couldn’t follow live typing.',
+        ],
+        tech: [
+            'React + TypeScript',
+            'Vite',
+            'Transformers.js (Xenova/gpt2, fp16, Web Worker)',
+            'llama.cpp llama-server (local GGUF models)',
+            'Python + Hugging Face Transformers (verification)',
+            'Netlify',
+            'Claude Code',
+        ],
+        gallery: [
+            {
+                src: nextTokenGallery1Image,
+                alt: 'Compare mode with GPT-2, Qwen2.5 3B and Qwen2.5 7B side by side, each charting its top next tokens after "O canada, our home"',
+            },
+            {
+                src: nextTokenGallery2Image,
+                alt: 'The How It Works tab: five interactive demos covering tokenization, scoring, mid-word filtering, temperature and top-p, and vocabulary sizes',
+            },
+        ],
+        links: [
+            { label: 'Live Site', href: 'https://llm-token-visualizer.netlify.app/' },
+            { label: 'Code', href: 'https://github.com/Ali-Aryo/llm-next-token' },
+            { label: 'Demo Video', href: 'https://youtu.be/gtwnBZ-Aq0s' },
+            { label: 'Report (PDF)', href: nextTokenReportPdf },
+        ],
+    },
+    {
+        slug: 'lunglens-ai',
+        title: 'LungLens.AI',
+        context: 'CMPT 310 - Intro to Artificial Intelligence, SFU',
+        summary:
+            'A chest X-ray classifier comparing KNN, a from-scratch CNN, and a fine-tuned ResNet-18 across three stages up to four diagnoses, with a local web app to test them.',
+        tags: ['AI/ML', 'Web App', 'University'],
+        cover: lunglensCoverImage,
+        coverAlt:
+            'The LungLens web app classifying an uploaded chest X-ray as viral pneumonia with 100% confidence, using the final-stage ResNet-18',
+        overview:
+            'LungLens.AI is a supervised image-classification pipeline that labels chest X-rays, built as the CMPT 310 group project at SFU by a team of four. Each stage trains the same three models on the same 128×128 grayscale input, split and metrics so the comparison is fair: a KNN baseline, a CNN built from scratch, and an ImageNet-pretrained ResNet-18 fine-tuned on the X-rays. The scope grew in stages — normal vs pneumonia, then normal / bacterial / viral pneumonia, then a final four-class model (normal, COVID-19, lung opacity, viral pneumonia) trained on 21,165 images from the COVID-19 Radiography Database. A local FastAPI web app lets you upload any X-ray and run one model, every model in a stage, or every model from every stage side by side. A course project, not a diagnostic tool.',
+        highlights: [
+            'Final four-class ResNet-18 reached 94.2% test accuracy, 0.948 macro F1 and 0.992 macro AUC on 3,175 held-out X-rays; the pretrained ResNet-18 beat the scratch CNN and KNN at every stage.',
+            'Fine-tuned the ImageNet-pretrained ResNet-18 for 2, 3 and 4 classes — the best model at every stage — fixing its early overfitting with train-only augmentation, weight decay and early stopping.',
+            'Built the from-scratch CNN (about 98k parameters) and the distance-weighted KNN baseline, plus the shared `load_image` preprocessing, so all three models and the web app see the exact same 128×128 pixels.',
+            'Wrote the shared `train_model` training and tuning pipeline reused at every stage: class-weighted losses for the imbalanced data, AdamW, early stopping on validation macro F1, and LR scheduling. Tuning was locked on validation before a single test run per stage, and test tracked validation for every model.',
+            'Error analysis showed most final-stage mistakes stay inside one data source — Normal vs Lung Opacity (both mostly adult RSNA images) made up 74% of the ResNet’s errors — a more precise limitation than "the model just detects children".',
+            'As a team of four: X-rays split by patient so no patient lands in two splits, per-class precision/recall/F1 and ROC/AUC for every model, and a teammate-built FastAPI web app that runs any model from any stage side by side.',
+        ],
+        tech: [
+            'Python',
+            'PyTorch (scratch CNN)',
+            'torchvision (pretrained ResNet-18)',
+            'scikit-learn (KNN, metrics)',
+            'NumPy / Pandas / OpenCV / Matplotlib',
+            'Google Colab (T4 GPU)',
+            'kagglehub (Kaggle Chest X-Ray + COVID-19 Radiography datasets)',
+            'FastAPI + HTML/CSS/JavaScript (web app)',
+        ],
+        gallery: [
+            {
+                src: lunglensGallery1Image,
+                alt: 'The full LungLens web app view: an uploaded X-ray, the predicted class with per-class confidence bars, and the model’s test-set scores',
+            },
+            {
+                src: lunglensGallery2Image,
+                alt: 'The LungLens.AI digital poster, covering motivation, the AI pipeline, results by stage, model comparison and limitations',
+            },
+            {
+                src: lunglensGallery3Image,
+                alt: 'A demo grid of eight unseen test X-rays with the final ResNet-18’s true and predicted labels, five correct and three misses',
+            },
+            {
+                src: lunglensGallery4Image,
+                alt: 'Final-stage test confusion matrices for KNN, the scratch CNN and ResNet-18 across normal, COVID-19, lung opacity and viral pneumonia',
+            },
+        ],
+        links: [
+            { label: 'Code', href: 'https://github.com/Ali-Aryo/LungLens.AI' },
+            { label: 'Demo Video', href: 'https://www.youtube.com/watch?v=OdvUs0ywDqM' },
+            { label: 'Write-Up (PDF)', href: lunglensWriteUpPdf },
+            { label: 'How-To Guide (PDF)', href: lunglensHowToPdf },
+            { label: 'Poster (PDF)', href: lunglensPosterPdf },
+        ],
+    },
+    {
+        slug: 'llm-humour-judge',
+        title: 'LLM Humour Judge',
+        context: 'CMPT 419 - Computational Humour, SFU',
+        summary:
+            'A research study testing whether an "AI-generated" label makes LLM judges rate the same joke as less funny — it does, across all four judges, written up as an IEEE-format paper.',
+        tags: ['AI/ML', 'University'],
+        cover: humourJudgeCoverImage,
+        coverAlt:
+            'Title slide styled as a social media post asking "Does an AI-generated label change how LLMs judge humour?", tagged with an AI-generated label',
+        overview:
+            'Social media platforms are starting to tag posts as AI-generated, while LLMs are increasingly used as automatic humour judges in research. This project audits whether that label alone biases LLM judges. We built a benchmark of 708 captions for 25 New Yorker cartoons — 354 crowd-rated human captions and 354 from two AI generators (Gemini via API and Qwen2.5-VL running locally) — and had four vision-language judges from four labs rate every caption, shown as a social media post with its cartoon, under four labels: none, "Human-written", "AI-assisted" and "AI-generated". Because only the label line changes, any difference in score is caused by the label. A two-person CMPT 419 project at SFU, written up as an IEEE-format conference paper.',
+        highlights: [
+            'Every judge scored captions lowest under "AI-generated": on average 0.40 points below the very same captions labelled "Human-written" on a 1–9 scale (all Holm-corrected p < 0.01), with "AI-assisted" in between.',
+            'The penalty hit human-written and AI-written captions alike — the judges react to the label, not the text — yet their explanations mentioned the label only ~0–4% of the time.',
+            'A one-paragraph "ignore the label" prompt cut the AI-vs-human gap by about 71% without hurting agreement with crowd ratings, though showing any label still lowered scores for three of the four judges.',
+            'Paired, cartoon-level statistics: each label effect compares the same caption under the same judge, with 95% CIs bootstrapped over cartoons and sign-flip permutation tests, Holm-corrected.',
+            'Resumable data pipelines end to end: 2,832 judge jobs per judge per prompt in a fixed seeded order, every reply written as it arrives and skipped on re-run, run against Gemini, GPT-4.1 nano, Qwen and DeepSeek at temperature 0, with reasoning off and the OpenRouter host pinned for the Qwen and DeepSeek judges.',
+            'A caption generator pipeline with quality gates — non-English, emoji, markdown, refusals, duplicates and copies of human captions are rejected and logged with a reason, then regenerated until each cartoon hits its planned count.',
+        ],
+        tech: [
+            'Python',
+            'Gemini API',
+            'OpenRouter (GPT-4.1 nano, Qwen, DeepSeek)',
+            'MLX (Qwen2.5-VL 7B, local on Apple Silicon)',
+            'pandas / NumPy',
+            'Matplotlib',
+            'LaTeX (IEEE conference template)',
+            'New Yorker Caption Contest dataset (Hugging Face)',
+        ],
+        gallery: [
+            {
+                src: humourJudgeGallery1Image,
+                alt: 'One Gemini-written caption judged three times: it scores 7 with no label or a Human-written label, and 5 with an AI-generated label plus a new criticism',
+            },
+            {
+                src: humourJudgeGallery2Image,
+                alt: 'Bar chart of mean funniness score by label for each of the four judges, with AI-generated lowest for every judge',
+            },
+            {
+                src: humourJudgeGallery3Image,
+                alt: 'Label effects with 95% confidence intervals before and after the ignore-the-label instruction, showing the gaps shrinking toward zero',
+            },
+        ],
+        links: [
+            { label: 'Code', href: 'https://github.com/Ali-Aryo/llm-Humour-Judge' },
+            { label: 'Paper (PDF)', href: humourJudgePaperPdf },
+            { label: 'Slides (PDF)', href: humourJudgeSlidesPdf },
+        ],
+    },
     {
         slug: 'paddlepal',
         title: 'PaddlePal',
